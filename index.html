@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET English – Part 2 (LSRW)</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:10px}
+.container{max-width:950px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+h2{text-align:center;color:#1f2d3d}
+.timer{text-align:center;font-size:18px;color:#c0392b;font-weight:bold;margin-bottom:15px}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ddd}
+.question p{font-weight:bold}
+.options label{display:block;margin:6px 0;padding:4px;cursor:pointer}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+.answer{margin-top:5px;font-size:14px;font-weight:bold;color:#155724}
+button{width:100%;padding:12px;font-size:16px;background:#16a085;color:#fff;border:none;border-radius:5px}
+.result{text-align:center;font-size:18px;font-weight:bold;margin-top:20px}
+footer{text-align:center;font-weight:bold;margin-top:30px}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>TS TET – Paper II (ENGLISH)<br>PART–2 : LSRW Skills</h2>
+
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+{q:"Students can hear English instructions but cannot respond orally. Which skill needs support?",
+o:["Reading","Writing","Speaking","Grammar"],a:2},
+
+{q:"Teacher plays an audio clip and asks students to answer orally. Which skills are integrated?",
+o:["Reading & Writing","Listening & Speaking","Speaking & Writing","Reading & Speaking"],a:1},
+
+{q:"A teacher asks students to listen to a story and retell it. This mainly develops:",
+o:["Writing","Reading","Listening & Speaking","Grammar"],a:2},
+
+{q:"Students hesitate to speak due to fear of mistakes. What should the teacher do?",
+o:["Correct immediately","Encourage free speaking","Give more tests","Ignore speaking"],a:1},
+
+{q:"Silent reading is mainly used to develop:",
+o:["Pronunciation","Comprehension","Writing speed","Grammar accuracy"],a:1},
+
+{q:"Reading aloud in class helps learners to improve:",
+o:["Writing","Pronunciation","Grammar","Vocabulary only"],a:1},
+
+{q:"Which activity best improves speaking skill?",
+o:["Essay writing","Pair discussion","Silent reading","Grammar drill"],a:1},
+
+{q:"Teacher asks students to read a passage and answer questions. This checks:",
+o:["Speaking","Listening","Reading comprehension","Writing"],a:2},
+
+{q:"Dictation activity mainly helps to develop:",
+o:["Speaking","Listening & Writing","Reading","Grammar"],a:1},
+
+{q:"Students write short paragraphs based on pictures. This develops:",
+o:["Listening","Speaking","Writing","Reading"],a:2},
+
+{q:"Which skill should be developed first while learning a language?",
+o:["Writing","Reading","Listening","Grammar"],a:2},
+
+{q:"Teacher gives role-play activities in class. Which skill is mainly developed?",
+o:["Writing","Speaking","Reading","Grammar"],a:1},
+
+{q:"Asking students to predict content before reading helps to improve:",
+o:["Writing","Reading comprehension","Grammar","Pronunciation"],a:1},
+
+{q:"A teacher uses storytelling followed by discussion. This integrates:",
+o:["Listening & Reading","Listening & Speaking","Speaking & Writing","Reading & Writing"],a:1},
+
+{q:"Students can read but fail to write answers. Which skill needs attention?",
+o:["Listening","Speaking","Writing","Reading"],a:2},
+
+{q:"Group discussion in English class mainly develops:",
+o:["Writing","Speaking & Listening","Reading","Grammar"],a:1},
+
+{q:"Teacher asks students to summarize a passage in their own words. This improves:",
+o:["Grammar","Memory","Writing & comprehension","Pronunciation"],a:2},
+
+{q:"Using pictures before reading a text helps to:",
+o:["Teach grammar","Build interest and comprehension","Increase writing speed","Test vocabulary"],a:1},
+
+{q:"Listening to native speakers through audio helps students to improve:",
+o:["Writing","Pronunciation","Reading speed","Grammar rules"],a:1},
+
+{q:"Which activity is best for developing writing skill?",
+o:["Role play","Dialogue writing","Listening to songs","Reading aloud"],a:1},
+
+{q:"Teacher encourages students to ask questions during reading. This promotes:",
+o:["Silence","Active reading","Grammar learning","Memorisation"],a:1},
+
+{q:"Which skill is most closely linked with pronunciation?",
+o:["Writing","Listening","Reading","Grammar"],a:1},
+
+{q:"Students rewrite a story in their own words. This develops:",
+o:["Listening","Writing","Speaking","Grammar"],a:1},
+
+{q:"Teacher asks students to listen and fill missing words. This activity develops:",
+o:["Reading","Listening","Writing","Listening & Writing"],a:3},
+
+{q:"Reading between the lines mainly refers to:",
+o:["Word meaning","Critical reading","Pronunciation","Writing"],a:1},
+
+{q:"Teacher gives a picture and asks students to describe it orally. This develops:",
+o:["Writing","Speaking","Reading","Grammar"],a:1},
+
+{q:"Which classroom practice best supports listening skill?",
+o:["Dictation","Essay writing","Silent reading","Grammar translation"],a:0},
+
+{q:"Integrating all four skills helps learners to:",
+o:["Score marks","Develop language holistically","Focus on grammar","Avoid speaking"],a:1},
+
+{q:"Students prepare a short speech on a topic. Which skill is mainly involved?",
+o:["Listening","Speaking","Reading","Grammar"],a:1},
+
+{q:"Which skill helps learners to express ideas in written form?",
+o:["Listening","Speaking","Reading","Writing"],a:3}
+];
+
+questions.forEach((q,i)=>{
+document.write(`
+<div class="question">
+<p>Q${i+1}. ${q.q}</p>
+<div class="options">
+${q.o.map((op,j)=>`
+<label>
+<input type="radio" name="q${i}" value="${j}"> ${op}
+</label>`).join("")}
+</div>
+<div class="answer" id="ans${i}" style="display:none"></div>
+</div>`);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+</div>
+
+<script>
+let t=20*60;
+const timer=document.getElementById("timer");
+const intv=setInterval(()=>{
+let m=Math.floor(t/60),s=t%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+t--;
+if(t<0){clearInterval(intv);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+clearInterval(intv);
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name=q${i}]:checked`);
+let opts=document.getElementsByName(`q${i}`);
+opts.forEach(r=>{
+r.disabled=true;
+if(r.value==q.a){r.parentElement.classList.add("correct");}
+if(selected && r.checked && r.value!=q.a){r.parentElement.classList.add("wrong");}
+});
+if(selected && selected.value==q.a){score++;}
+document.getElementById(`ans${i}`).style.display="block";
+document.getElementById(`ans${i}`).innerHTML="✔ Correct Answer : "+q.o[q.a];
+});
+document.getElementById("result").innerHTML=
+`Score : ${score}/30 <br> Percentage : ${(score/30*100).toFixed(2)}%`;
+}
+</script>
+
+</body>
+</html>
